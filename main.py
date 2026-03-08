@@ -21,11 +21,11 @@ def show_guesses (word: str):
 
 		for letter, correct in zip(guess, word):
 			if letter == correct:
-				style = "bold white on #6ca965"
+				style = "bold white on #00FFFF"
 			elif letter in word:
-				style = "bold white on #c8b653"
+				style = "bold white on #FFFF00"
 			else:
-				style = "bold white on #787c7f"
+				style = "bold white on #2F4F4F"
 			styled_guess.append(f"[{style}]{letter.upper()}[/]")
 		console.print("".join(styled_guess), justify="center")
 
@@ -49,12 +49,48 @@ def game(word):
 		show_guesses(word)
 
 		# FIXME: Repeated yellow letters
-		# TODO: Random words
-
+		#💎
 		if guess == word:
 			console.print(f"yay U nailed it! You guessed the word in {guess_num} tries!", style="bold green", justify="center")
-			break
+			return
+	
+	console.print(f"the word was \n[bold]{rainbowify(word.upper())}")
 
+
+def rainbowify(text):
+	colours = ["bright_red", "dark_orange", "yellow1", "green1", "blue1"]
+	rainbow_text = ""
+
+	# enumerate("snake")
+	# (0, "s")
+	# (1, "n")
+	# (2, "a")
+	# (3, "k")
+	# (4, "e")
+
+	# for each letter and its position in the word, add a colour based on the position
+	for position, letter in enumerate(text):
+		# add that to rainbow_text: (colours at position + letter)
+		# colours[position] -> "bright_red"
+		# [bright_red]s
+		rainbow_text += (f"[{colours[position]}]{letter}")
+	
+	return rainbow_text + "[/]"
+
+# CHARACTERS YOU CAN'T PUT IN STRINGS:
+# newline (return/enter)
+# tab
+# quote marks (single and double)
+
+# ESCAPE SEQUENCES:
+# escape sequences are a way to add special characters
+# they start with a backslash (\)
+# newline -> \n
+# tab -> \t
+#
+"I'm 6\'8\" t\all"
+# éèêë∈∄∃€
+# á∀æǽȧà
 
 def compare_words(guess, word):
 	# word:  SNAKE
